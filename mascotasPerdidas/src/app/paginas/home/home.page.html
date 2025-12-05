@@ -1,0 +1,30 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Usuario: "{{ isLoggedIn ? (userName || userEmail) : 'no logueado' }}"
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-content>
+      <img src="/assets/logo.jpg" alt="Mascotas Perdidas" srcset="">
+      <p>
+        Ayuda a encontrar a tu mascota perdida o informa sobre una que hayas encontrado. Juntos podemos hacer la diferencia. 
+      </p>
+
+      <ion-button
+        expand="block"
+        color="primary"
+        (click)="onLoginLogout()">
+        {{ isLoggedIn ? 'Cerrar sesión' : 'Iniciar sesión' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-footer>
+  <ion-button expand="block" class="btn-buscar" (click)="irABuscar()">Ver mascotas perdidas</ion-button>
+  <ion-button expand="block" class="btn-informar" (click)="irAInformar()">Informar Mascota Perdida</ion-button>
+</ion-footer>

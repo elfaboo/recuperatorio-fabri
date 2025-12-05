@@ -1,0 +1,10 @@
+<ion-item lines="none" *ngIf="mascota">
+  <div class="mascota-contenedor">
+    <div class="header">
+      <h2> {{ mascota.nombre }} </h2>
+      <span > {{ mascota.tipo }} </span>
+    </div>
+    <img [src]="mascota.imagen" class="imagen">
+    <ion-button expand="block" (click)="verDetalles()">Ver detalles</ion-button>
+  </div>
+</ion-item>

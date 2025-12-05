@@ -1,0 +1,37 @@
+.titulo-toolbar{
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: #666666;
+}
+
+ion-back-button{
+    color: #666666;
+}
+
+ion-content{
+    width: 100%;
+    --background:#faffda;
+}
+
+#card-perro{
+    border: 1px solid #666666;
+}
+
+#titulo-perro{
+    margin: 20px 0 10px 0;
+    font-weight: bold;
+    color: #666666;
+}
+
+ion-card{
+    
+    height: auto;
+    margin: 10px .5rem;
+}
+
+ion-card,ion-card-content{
+    background: #fff;
+    overflow-y: auto;
+}

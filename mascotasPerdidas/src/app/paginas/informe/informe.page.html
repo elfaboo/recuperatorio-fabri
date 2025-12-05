@@ -1,0 +1,50 @@
+<ion-header [translucent]="true">
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline" defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="titulo-toolbar">Informe</ion-title>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-content>
+      <form [formGroup]="mascotaForm" (ngSubmit)="guardarMascota()">
+        <ion-item lines="none" (click)="mostrarEstados()">
+          <ion-label>Estado: </ion-label>
+          <span>{{ mascotaForm.get('tipo')?.value}}</span>
+        </ion-item>
+        <ion-item lines="none" *ngIf="!mostrarFormulario">
+            <ion-button expand="full" color="primary" class="btn-estado" (click)="cambioEstado('Buscando')">Estoy buscando mi mascota</ion-button>
+            <ion-button expand="full" color="secondary" class="btn-estado" (click)="cambioEstado('Encontrada')">He encontrado una mascota perdida</ion-button>
+        </ion-item>
+        <div *ngIf="mostrarFormulario">
+          <ion-label position="floating" *ngIf="mascotaForm.get('tipo')?.value == 'Buscando'">Nombre de la mascota:</ion-label>
+          <ion-item lines="none" *ngIf="mascotaForm.get('tipo')?.value == 'Buscando'">
+            <ion-input type="text" label-placement="floating" fill="outline" placeholder="Ingrese el nombre:" formControlName="nombre"></ion-input>
+          </ion-item>
+          <ion-label position="floating">Ingrese la ciudad:</ion-label>
+          <ion-item lines="none">
+            <ion-input type="text" label-placement="floating" fill="outline" placeholder="Ciudad:" formControlName="ciudad"></ion-input>
+          </ion-item>
+          <ion-label position="floating">Descripción:</ion-label>
+          <ion-item lines="none">
+            <ion-input type="text" label-placement="floating" fill="outline" placeholder="Descripción:" formControlName="descripcion"></ion-input>
+          </ion-item>
+          <ion-label position="floating">Email de contacto:</ion-label>
+          <ion-item lines="none">
+            <ion-input type="email" label-placement="floating" fill="outline" placeholder="Email de contacto:" formControlName="emailContacto"></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-button expand="block" class="w-100 btn-img" (click)="seleccionarImagen()">Seleccionar Imagen</ion-button>
+          </ion-item>
+          <ion-item *ngIf="mascotaForm.get('imagen')?.value" lines="none">
+           <ion-img [src]="mascotaForm.get('imagen')?.value"></ion-img>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-button expand="block" class="w-100 btn-guardar" type="submit" [disabled]="mascotaForm.invalid">Guardar</ion-button> 
+          </ion-item>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

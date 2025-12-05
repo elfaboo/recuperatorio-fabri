@@ -1,0 +1,63 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="chevron-back-outline" defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      {{ modoLogin ? 'Iniciar sesión' : 'Crear cuenta' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        {{ modoLogin ? 'Ingresá a tu cuenta' : 'Registrate en Mascotas Perdidas' }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <!-- Nombre solo en modo registro -->
+      <ion-item *ngIf="!modoLogin">
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input
+          type="text"
+          [(ngModel)]="nombre">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input
+          type="email"
+          [(ngModel)]="email">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="password">
+        </ion-input>
+      </ion-item>
+
+      <ion-text color="danger" *ngIf="errorMsg">
+        <p style="margin-top: 8px;">{{ errorMsg }}</p>
+      </ion-text>
+
+      <ion-button expand="block" (click)="onSubmit()" style="margin-top: 16px;">
+        {{ modoLogin ? 'Iniciar sesión' : 'Registrarme' }}
+      </ion-button>
+
+      <p id="explicacion">Necesitas estar logueado para informar y ver las mascotas perdidas</p>
+
+      <ion-button expand="block" fill="clear" (click)="cambiarModo()">
+        {{ modoLogin ? '¿No tenés cuenta? Registrate' : 'Ya tengo cuenta, iniciar sesión' }}
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+</ion-content>

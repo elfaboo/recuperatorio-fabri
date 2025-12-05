@@ -1,0 +1,102 @@
+.titulo-toolbar{
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: #666666;
+}
+
+ion-back-button{
+    color: #666666;
+}
+
+ion-content{
+    width: 100%;
+    height: 100%;
+    --background:#faffda;
+}
+
+ion-card{
+    height: 100%;
+    margin: 0 .5rem;
+}
+
+ion-card,ion-card-content{
+    background: #fff;
+    overflow-y: auto;
+}
+
+form{
+    background: #fff;
+}
+
+span{
+    font-weight: 600;
+}
+
+ion-item{
+    --background: #fff;
+    color:gray;
+    padding: .5rem 0rem;
+}
+
+ion-item ion-button{
+    height: 75px;
+}
+
+.btn-estado{
+    width: 50%;
+    height: 3rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    margin-top: .5rem;
+    --border-radius: .5rem;
+}
+
+ion-input,ion-textarea{
+    margin-top: 5px;
+}
+
+ion-textarea{
+    height: 80px;
+}
+
+.btn-img{
+    width: 100%;
+    height: 3rem;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #fff;
+    --border-radius: .5rem;
+    --background:#a7a9ac;
+}
+
+.btn-guardar{
+    width: 100%;
+    height: 3rem;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #fff;
+    --border-radius: .5rem;
+    --background:#fbb040;
+}
+
+ion-img{
+    max-width: 200px;
+    margin: auto;
+}
+
+.btn-guardar{
+    width: 100%;
+    font-size: 1rem;
+    font-weight: bold;
+    --border-radius: .5rem;
+    margin-top: 1rem;
+}
+
+.w-100{
+    width: 100%;
+}

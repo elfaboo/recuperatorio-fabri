@@ -15,7 +15,11 @@ export class HomePage implements OnInit {
     private router: Router
   ) { }
 
-  ngOnInit() { }
+  ngOnInit() {
+    const isLoggedIn = this.authService.isLoggedIn();
+    if (!isLoggedIn) {
+    this.router.navigateByUrl('/auth');
+   }}
 
   get isLoggedIn(): boolean {
     return this.authService.isLoggedIn();

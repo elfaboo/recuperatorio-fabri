@@ -8,11 +8,26 @@ ion-toolbar{
     --background:#000000;
     box-shadow: none;
     color: white;
+    display: flex;
+    flex-direction: row;
+}
+
+.btn-auth {
+  margin-right: 8px;
+  font-size: 13px;
+  text-transform: none;
+}
+
+.sesion-sesion{
+    width: 60px;
+    height: 60px;
 }
 
 ion-header{
     background-color:#ffffff;
     box-shadow: none;
+    display: flex;
+    flex-direction: row;
 }
 
 ion-card{

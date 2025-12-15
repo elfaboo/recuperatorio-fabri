@@ -3,35 +3,33 @@
     <ion-buttons slot="start">
       <ion-back-button text="" icon="chevron-back-outline" defaultHref="/home"></ion-back-button>
     </ion-buttons>
-    <ion-title>Detalle de mascota</ion-title>
+    <ion-title>Detalle</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <ng-container *ngIf="mascota; else noMascota">
 
-  <!-- Mientras carga -->
-  <ng-container *ngIf="cargando">
-    <ion-spinner style="margin: 24px auto; display: block;"></ion-spinner>
-  </ng-container>
-
-  <!-- Cuando ya cargó y existe la mascota -->
-  <ng-container *ngIf="!cargando && mascota">
-
-    <ion-card>
+    <ion-card class="card-mascota">
       <ion-card-header>
-        <ion-card-title>{{ mascota.nombre }}</ion-card-title>
-        <ion-card-subtitle>{{ mascota.ciudad }}</ion-card-subtitle>
+        <ion-card-title class="nombre-mascota">Nombre: {{ mascota.nombre }}</ion-card-title>
+        <ion-card-subtitle>Ciudad: {{ mascota.ciudad }}</ion-card-subtitle>
       </ion-card-header>
 
       <ion-card-content>
 
-        <img *ngIf="mascota.imagen"
-             [src]="mascota.imagen"
-             [alt]="mascota.nombre"
-             style="width: 100%; max-height: 250px; object-fit: cover; margin-bottom: 12px;">
-
+        <img
+          *ngIf="mascota.imagen"
+          [src]="mascota.imagen"
+          [alt]="mascota.nombre"
+          class="mascota-img"
+        >
 
         <p><strong>Descripción:</strong> {{ mascota.descripcion }}</p>
+
+        <p *ngIf="mascota.estado !== undefined">
+          <strong>Estado:</strong> {{ mascota.estado ? 'Encontrada' : 'Buscando' }}
+        </p>
 
         <p *ngIf="mascota.emailContacto">
           <strong>Contacto:</strong> {{ mascota.emailContacto }}
@@ -47,9 +45,7 @@
 
   </ng-container>
 
-  <!-- Si no se encontró la mascota -->
-  <ng-container *ngIf="!cargando && !mascota">
+  <ng-template #noMascota>
     <p style="padding: 16px;">No se encontró la mascota seleccionada.</p>
-  </ng-container>
-
+  </ng-template>
 </ion-content>

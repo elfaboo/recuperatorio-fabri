@@ -28,7 +28,7 @@ export class InformePage implements OnInit {
       descripcion: [''],
       ciudad: ['',Validators.required],
       imagen: ['',Validators.required],
-      emailContacto: ['', Validators.email],   // opcional pero debe ser un email válido si se completa
+      emailContacto: ['', Validators.email],
       tipo: ['',Validators.required],
       estado: [false],
       fecha: [new Date().toISOString(), Validators.required]
@@ -62,7 +62,6 @@ export class InformePage implements OnInit {
   if (this.mascotaForm.valid) {
     const mascota: Mascota = this.mascotaForm.value;
 
-    // 👇 Esperamos a que se guarde en Firebase
     await this.mascotaService.guardarMascota(mascota);
 
     const toast = await this.toast.create({

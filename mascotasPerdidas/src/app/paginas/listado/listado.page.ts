@@ -31,7 +31,6 @@ export class ListadoPage implements OnInit {
     console.log('Mascotas cargadas:', this.listadoMascotas);
   }
 
-  // 👇 recibe la mascota completa
   irADetalle(mascota: Mascota) {
     if (!mascota.id) {
       console.warn('Mascota sin id, no puedo ir al detalle', mascota);

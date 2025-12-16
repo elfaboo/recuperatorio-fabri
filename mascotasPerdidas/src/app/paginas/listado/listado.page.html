@@ -2,13 +2,13 @@
     <ion-buttons slot="start">
       <ion-back-button text="" icon="chevron-back-outline" defaultHref="/home"></ion-back-button>
     </ion-buttons>
-    <ion-title class="titulo-toolbar">Listado</ion-title>
+    <ion-title>Listado</ion-title>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-card id="card-perro" *ngFor="let mascota of listadoMascotas">
+  <ion-card *ngFor="let mascota of listadoMascotas">
   <ion-card-header>
-    <ion-card-title id="titulo-perro"><strong>Nombre: </strong>{{ mascota.nombre }}</ion-card-title>
+    <ion-card-title><strong>Nombre: </strong>{{ mascota.nombre }}</ion-card-title>
     <ion-card-subtitle><strong>Ciudad: </strong>{{ mascota.ciudad }}</ion-card-subtitle>
   </ion-card-header>
 

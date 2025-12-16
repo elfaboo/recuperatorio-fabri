@@ -1,26 +1,21 @@
-.titulo-toolbar{
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    color: #666666;
+ion-toolbar {
+  height: 80px;
+  display: flex;
+  align-items: flex-end; 
+  padding-bottom: 8px; 
 }
 
 ion-header{
-    background:#faffda;
-}
-
-ion-back-button{
-    color: #666666;
+    background-color:black;
+    box-shadow: none;
+    height: 80px;
+    display: flex;
+    flex-direction: row;
 }
 
 ion-content{
     width: 100%;
     --background:#faffda;
-}
-
-#card-perro{
-    border: 1px solid #666666;
 }
 
 #titulo-perro{

@@ -1,9 +1,17 @@
-.titulo-toolbar{
+ion-tittle{
     position: absolute;
     top: 0;
     right: 0;
     bottom: 0;
     color: #666666;
+}
+
+ion-header{
+    background-color:black;
+    box-shadow: none;
+    height: 80px;
+    display: flex;
+    flex-direction: row;
 }
 
 ion-back-button{
